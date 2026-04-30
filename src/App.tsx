@@ -8,7 +8,7 @@ const queryClient = new QueryClient();
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <QueryClientProvider client={queryClient}>
         <LanguageProvider defaultLanguage="en-US" defaultModules={['common', 'auth']}>
           <AppRoutes />

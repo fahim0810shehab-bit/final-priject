@@ -80,7 +80,7 @@ export const ClientMiddleware: React.FC<ClientMiddlewareProps> = ({ children }) 
   const urlParams = new URLSearchParams(location.search);
   const isSSOCallback = !!(urlParams.get('code') && urlParams.get('state'));
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (isSSOCallback) {
       return;
     }

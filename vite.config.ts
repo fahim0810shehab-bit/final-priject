@@ -2,13 +2,26 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import fs from 'fs';
+
+const copyIndexTo404Plugin = () => ({
+  name: 'copy-index-to-404',
+  closeBundle() {
+    const indexPath = path.resolve(__dirname, 'build/index.html');
+    const fallbackPath = path.resolve(__dirname, 'build/404.html');
+    if (fs.existsSync(indexPath)) {
+      fs.copyFileSync(indexPath, fallbackPath);
+    }
+  }
+});
 
 // https://vitejs.dev/config/
 // Note: CJS deprecation warning is informational and doesn't affect functionality.
 // It occurs when dependencies use the legacy CommonJS Vite API instead of ES modules.
 // This is expected during the migration period from CRA to Vite.
 export default defineConfig({
-  plugins: [react()],
+  base: '/',
+  plugins: [react(), copyIndexTo404Plugin()],
 
   // Path aliases to match tsconfig paths
   resolve: {

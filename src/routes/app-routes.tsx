@@ -119,7 +119,7 @@ export const AppRoutes = () => {
               <Route path="/shared-files" element={<Navigate to="/file-manager/shared-files" />} />
               <Route path="/trash" element={<Navigate to="/file-manager/trash" />} />
 
-              <Route path="*" element={<Navigate to="/404" />} />
+              <Route path="*" element={<Navigate to="/vibebuilder" replace />} />
             </Routes>
           </SidebarProvider>
         </ThemeProvider>
