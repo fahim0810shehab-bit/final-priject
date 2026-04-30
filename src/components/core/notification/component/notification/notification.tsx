@@ -14,7 +14,7 @@ import { NotificationSkeletonList } from '../notification-skeleton/notification-
 
 const PAGE_SIZE = 10;
 
-const projectKey = import.meta.env.VITE_X_BLOCKS_KEY || '';
+const projectKey = import.meta.env.VITE_SELISE_BLOCKS_KEY || '';
 const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
 
 export const Notification = () => {

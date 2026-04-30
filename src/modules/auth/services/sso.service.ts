@@ -1,7 +1,7 @@
 import { LoginOption } from '@/constant/sso';
 import { MFASigninResponse } from './auth.service';
 
-const projectKey = import.meta.env.VITE_X_BLOCKS_KEY || '';
+const projectKey = import.meta.env.VITE_SELISE_BLOCKS_KEY || '';
 const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
 
 const safeJsonParse = async (response: Response) => {

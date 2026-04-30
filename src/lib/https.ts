@@ -49,7 +49,7 @@ import { isLocalhost } from './utils/localhost-checker/locahost-checker';
  *
  * @note Requires environment variables:
  * - VITE_PUBLIC_BLOCKS_API_URL: Base URL for API requests
- * - VITE_X_BLOCKS_KEY: API key for authentication
+ * - VITE_SELISE_BLOCKS_KEY: API key for authentication
  *
  */
 
@@ -83,7 +83,7 @@ export class HttpError extends Error {
 }
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '');
-const projectKey = import.meta.env.VITE_X_BLOCKS_KEY ?? '';
+const projectKey = import.meta.env.VITE_SELISE_BLOCKS_KEY ?? '';
 const localHostChecker = isLocalhost();
 
 export const clients: Https = {
@@ -163,7 +163,7 @@ export const clients: Https = {
   },
 
   createHeaders(headers: any): Headers {
-    const authToken = localHostChecker ? useAuthStore.getState().accessToken : null;
+    const authToken = useAuthStore.getState().accessToken;
 
     const baseHeaders = {
       'Content-Type': 'application/json',

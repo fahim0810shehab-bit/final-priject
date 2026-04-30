@@ -31,19 +31,16 @@ interface AuthState {
 
 export const useAuthState = () => {
   const { isAuthenticated } = useAuthStore();
-  const [isAuth, setIsAuth] = useState<AuthState>({
-    isMounted: false,
-    isAuthenticated: false,
-  });
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    setIsAuth({
-      isMounted: true,
-      isAuthenticated: isAuthenticated,
-    });
-  }, [isAuthenticated]);
+    setIsMounted(true);
+  }, []);
 
-  return isAuth;
+  return {
+    isMounted,
+    isAuthenticated,
+  };
 };
 
 /**
@@ -88,7 +85,10 @@ export const ClientMiddleware: React.FC<ClientMiddlewareProps> = ({ children }) 
       return;
     }
 
+    console.log('[ClientMiddleware] Path changed:', { currentPath, isMounted, isAuthenticated, isPublicRoute });
+
     if (isMounted && !isAuthenticated && !isPublicRoute) {
+      console.log('[ClientMiddleware] Redirecting to /login because not authenticated on protected route');
       navigate('/login');
     }
   }, [isAuthenticated, isMounted, isPublicRoute, isSSOCallback, navigate, currentPath]);
@@ -98,7 +98,10 @@ export const ClientMiddleware: React.FC<ClientMiddlewareProps> = ({ children }) 
     return <>{children}</>;
   }
 
-  if ((!isMounted || !isAuthenticated) && !isPublicRoute) return null;
+  if ((!isMounted || !isAuthenticated) && !isPublicRoute) {
+    console.log('[ClientMiddleware] Blocking render because not authenticated on protected route');
+    return null;
+  }
 
   return <>{children}</>;
 };

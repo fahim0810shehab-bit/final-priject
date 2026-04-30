@@ -17,6 +17,7 @@ import {
 import { TaskManagerPage } from '@/modules/task-manager';
 import { ProfilePage } from '@/modules/profile';
 import { UsersTablePage } from '@/modules/iam';
+import { Dashboard as VibeBuilderDashboard, EditorPage, PreviewPage, LiveSitePage } from '@/modules/vibebuilder';
 import { MainLayout } from '@/layout/main-layout/main-layout';
 import { AuthRoutes } from './auth.route';
 import { Guard } from '@/state/store/auth/guard';
@@ -98,12 +99,21 @@ export const AppRoutes = () => {
                 <Route path="/file-manager/shared-files/:folderId" element={<SharedWithMePage />} />
                 <Route path="/file-manager/trash/:folderId" element={<TrashPage />} />
                 <Route path="/calendar" element={<CalendarPage />} />
+                <Route path="/vibebuilder" element={<VibeBuilderDashboard />} />
+                <Route path="/editor/:projectId/:pageId" element={<EditorPage />} />
+                <Route path="/editor/:projectId" element={<Navigate to="home" />} />
+                <Route path="/preview/:projectId/:pageId" element={<PreviewPage />} />
+                <Route path="/preview/:projectId" element={<Navigate to="home" />} />
                 <Route path="/503" element={<ServiceUnavailablePage />} />
                 <Route path="/404" element={<NotFoundPage />} />
               </Route>
 
+              {/* Public Live Site Routes (Isolated from Admin UI) */}
+              <Route path="/site/:projectId/:pageId" element={<LiveSitePage />} />
+              <Route path="/site/:projectId" element={<LiveSitePage />} />
+
               {/* Redirects */}
-              <Route path="/" element={<Navigate to="/dashboard" />} />
+              <Route path="/" element={<Navigate to="/vibebuilder" />} />
               <Route path="/file-manager" element={<Navigate to="/file-manager/my-files" />} />
               <Route path="/my-files" element={<Navigate to="/file-manager/my-files" />} />
               <Route path="/shared-files" element={<Navigate to="/file-manager/shared-files" />} />

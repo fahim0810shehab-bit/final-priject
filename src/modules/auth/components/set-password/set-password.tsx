@@ -38,7 +38,7 @@ export const SetpasswordForm = ({ code }: Readonly<{ code: string }>) => {
       password,
       code,
       captchaCode: captchaToken ?? '',
-      projectKey: import.meta.env.VITE_X_BLOCKS_KEY || '',
+      projectKey: import.meta.env.VITE_SELISE_BLOCKS_KEY || '',
     });
   };
 

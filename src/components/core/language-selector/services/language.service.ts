@@ -20,7 +20,7 @@ import { LanguageResponse, ModuleResponse, UilmFileParams } from '../types/langu
  * });
  */
 
-const projectKey = import.meta.env.VITE_X_BLOCKS_KEY || '';
+const projectKey = import.meta.env.VITE_SELISE_BLOCKS_KEY || '';
 
 export const getUilmFile = async ({ language, moduleName }: UilmFileParams): Promise<any> => {
   const params = new URLSearchParams({

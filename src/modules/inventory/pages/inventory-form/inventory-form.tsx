@@ -47,7 +47,7 @@ interface StepperProps {
   onStepChange: (step: number) => void;
 }
 
-const projectKey = import.meta.env.VITE_X_BLOCKS_KEY || '';
+const projectKey = import.meta.env.VITE_SELISE_BLOCKS_KEY || '';
 
 export function Stepper({ steps, currentStep, onStepChange }: Readonly<StepperProps>) {
   return (

@@ -82,7 +82,8 @@ export const SigninEmail = () => {
 
       login(res.access_token ?? '', res.refresh_token ?? '');
       setTokens({ accessToken: res.access_token ?? '', refreshToken: res.refresh_token ?? '' });
-      navigate('/');
+      console.log('Login successful! Redirecting to /vibebuilder');
+      navigate('/vibebuilder');
     } catch (error) {
       // Increment failed attempts
       failedAttemptsRef.current += 1;

@@ -22,7 +22,7 @@ interface PaginationState {
   totalCount: number;
 }
 
-const projectKey = import.meta.env.VITE_X_BLOCKS_KEY || '';
+const projectKey = import.meta.env.VITE_SELISE_BLOCKS_KEY || '';
 
 /**
  * Table toolbar component for handling filters and search.

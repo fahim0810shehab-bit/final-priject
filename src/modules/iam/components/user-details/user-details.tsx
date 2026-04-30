@@ -50,7 +50,7 @@ interface UserDetailsSheetProps {
 
 type ModalType = 'resetPassword' | 'resendActivation' | 'edit' | null;
 
-const projectKey = import.meta.env.VITE_X_BLOCKS_KEY || '';
+const projectKey = import.meta.env.VITE_SELISE_BLOCKS_KEY || '';
 
 export const UserDetails = ({
   open,

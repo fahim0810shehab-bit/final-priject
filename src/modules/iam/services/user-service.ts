@@ -45,7 +45,7 @@ export interface GetRolesPayload {
   projectKey?: string;
 }
 
-const projectKey = import.meta.env.VITE_X_BLOCKS_KEY || '';
+const projectKey = import.meta.env.VITE_SELISE_BLOCKS_KEY || '';
 
 /**
  * Function to fetch a list of roles from the API with pagination, sorting, and filtering.

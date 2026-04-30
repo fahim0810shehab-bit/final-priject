@@ -5,7 +5,7 @@
 
 // 1. Set up environment variables first
 process.env.VITE_API_BASE_URL = 'http://localhost:3000';
-process.env.VITE_X_BLOCKS_KEY = 'test-key';
+process.env.VITE_SELISE_BLOCKS_KEY = 'test-key';
 
 // 2. Mock window.location before any imports
 delete (global as any).window.location;

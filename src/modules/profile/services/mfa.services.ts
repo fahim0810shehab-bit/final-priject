@@ -27,7 +27,7 @@ import {
  * const otpResponse = await generateOTP({ userId: '12345', mfaType: 1 });
  */
 
-const projectKey = import.meta.env.VITE_X_BLOCKS_KEY || '';
+const projectKey = import.meta.env.VITE_SELISE_BLOCKS_KEY || '';
 
 export const generateOTP = async (payload: GenerateOTPPayload): Promise<GenerateOTPResponse> => {
   const requestPayload = {

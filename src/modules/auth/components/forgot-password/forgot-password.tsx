@@ -82,7 +82,7 @@ export const ForgotpasswordForm = () => {
       const res = await mutateAsync({
         email: values.email,
         captchaCode: captchaToken || '',
-        projectKey: import.meta.env.VITE_X_BLOCKS_KEY || '',
+        projectKey: import.meta.env.VITE_SELISE_BLOCKS_KEY || '',
       });
       if (res.isSuccess) navigate('/sent-email');
     } catch (_error) {

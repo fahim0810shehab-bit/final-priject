@@ -1,5 +1,5 @@
 // Set environment variables
-process.env.VITE_X_BLOCKS_KEY = 'test-key';
+process.env.VITE_SELISE_BLOCKS_KEY = 'test-key';
 process.env.VITE_API_BASE_URL = 'https://test-api.com';
 
 // Mock window.location

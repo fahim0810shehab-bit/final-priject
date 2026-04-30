@@ -27,7 +27,7 @@ export const AccountActivationPage = () => {
       try {
         const res = await validateActivation({
           activationCode: code,
-          projectKey: import.meta.env.VITE_X_BLOCKS_KEY || '',
+          projectKey: import.meta.env.VITE_SELISE_BLOCKS_KEY || '',
         });
 
         if (res.userId) {

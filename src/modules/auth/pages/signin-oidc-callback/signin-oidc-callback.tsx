@@ -29,7 +29,8 @@ export const SigninOidcCallBackPage = () => {
 
           login(res.access_token ?? '', res.refresh_token ?? '');
           setTokens({ accessToken: res.access_token ?? '', refreshToken: res.refresh_token ?? '' });
-          navigate('/', { replace: true });
+          console.log('SSO Login successful! Redirecting to /vibebuilder');
+          navigate('/vibebuilder', { replace: true });
         } catch (error) {
           navigate('/login', { replace: true });
         } finally {

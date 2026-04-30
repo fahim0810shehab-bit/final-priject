@@ -47,7 +47,7 @@ interface GraphQLClient {
   mutate<T>(request: GraphQLRequest): Promise<T>;
 }
 
-const projectKey = import.meta.env.VITE_X_BLOCKS_KEY || '';
+const projectKey = import.meta.env.VITE_SELISE_BLOCKS_KEY || import.meta.env.VITE_SELISE_BLOCKS_KEY || '';
 const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
 
 const cleanBaseUrl = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
@@ -55,7 +55,7 @@ const cleanBaseUrl = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
 const PROJECT_SLUG = import.meta.env.VITE_PROJECT_SLUG || '';
 
 const projectSlug = PROJECT_SLUG ? `/${PROJECT_SLUG}` : '';
-const GRAPHQL_BASE_URL = `${cleanBaseUrl}/uds/v1${projectSlug}/gateway`; //not finding
+const GRAPHQL_BASE_URL = `${cleanBaseUrl}/uds/v1${projectSlug}/gateway`;
 
 export const graphqlClient: GraphQLClient = {
   async query<T>(request: GraphQLRequest): Promise<T> {

@@ -19,7 +19,7 @@ export const VerificationFailed = () => {
     try {
       await resendActivation({
         userId,
-        projectKey: import.meta.env.VITE_X_BLOCKS_KEY || '',
+        projectKey: import.meta.env.VITE_SELISE_BLOCKS_KEY || '',
       });
       setIsResendSuccess(true);
     } catch (error) {
