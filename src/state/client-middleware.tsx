@@ -2,6 +2,7 @@ import { ReactNode, useEffect, useLayoutEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from './store/auth';
 import { publicRoutes } from '@/constant/auth-public-routes';
+import { useGetAccount } from '@/modules/profile/hooks/use-account';
 
 /**
  * useAuthState Hook
@@ -24,46 +25,32 @@ import { publicRoutes } from '@/constant/auth-public-routes';
  * return isAuthenticated ? <AuthenticatedApp /> : <UnauthenticatedApp />;
  */
 
-interface AuthState {
-  isMounted: boolean;
-  isAuthenticated: boolean;
-}
-
 export const useAuthState = () => {
-  const { isAuthenticated } = useAuthStore();
+  const { data: user, isLoading, isSuccess, isError, isFetched } = useGetAccount();
+  const { setUser, isAuthenticated: isLocalAuthenticated } = useAuthStore();
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
+  useEffect(() => {
+    if (isSuccess && user) {
+      setUser(user);
+    }
+    if (isError) {
+      useAuthStore.getState().logout();
+    }
+  }, [isSuccess, isError, user, setUser]);
+
+  const isAuthLoading = !isMounted || isLoading || !isFetched;
+  const isAuthenticated = isSuccess;
+
   return {
-    isMounted,
+    isAuthLoading,
     isAuthenticated,
   };
 };
-
-/**
- * ClientMiddleware Component
- *
- * A protection layer that controls rendering based on authentication state,
- * automatically redirecting unauthenticated users away from protected routes.
- *
- * Features:
- * - Blocks access to protected routes for unauthenticated users
- * - Redirects to login page when authentication is required
- * - Allows access to public routes without authentication
- * - Prevents content flash by not rendering until auth state is confirmed
- *
- * @param {Object} props - Component props
- * @param {ReactNode} props.children - Child components to render when access is granted
- * @returns {JSX.Element|null} The children when access is granted, null otherwise
- *
- * @example
- * <ClientMiddleware>
- *   <ProtectedRoutes />
- * </ClientMiddleware>
- */
 
 interface ClientMiddlewareProps {
   children: ReactNode;
@@ -73,33 +60,34 @@ export const ClientMiddleware: React.FC<ClientMiddlewareProps> = ({ children }) 
   const navigate = useNavigate();
   const location = useLocation();
   const currentPath = location.pathname;
-  const { isMounted, isAuthenticated } = useAuthState();
+  const { isAuthLoading, isAuthenticated } = useAuthState();
   const isPublicRoute = publicRoutes.includes(currentPath);
 
-  // Check if we're processing an SSO callback (has code and state parameters)
   const urlParams = new URLSearchParams(location.search);
   const isSSOCallback = !!(urlParams.get('code') && urlParams.get('state'));
 
   useEffect(() => {
-    if (isSSOCallback) {
+    if (isSSOCallback || isAuthLoading) {
       return;
     }
 
-    console.log('[ClientMiddleware] Path changed:', { currentPath, isMounted, isAuthenticated, isPublicRoute });
-
-    if (isMounted && !isAuthenticated && !isPublicRoute) {
-      console.log('[ClientMiddleware] Redirecting to /login because not authenticated on protected route');
-      navigate('/login');
+    if (!isAuthenticated && !isPublicRoute) {
+      navigate('/login', { replace: true });
+    } else if (isAuthenticated && currentPath === '/login') {
+      navigate('/vibebuilder', { replace: true });
     }
-  }, [isAuthenticated, isMounted, isPublicRoute, isSSOCallback, navigate, currentPath]);
+  }, [isAuthenticated, isAuthLoading, isPublicRoute, isSSOCallback, navigate, currentPath]);
 
-  // Don't block rendering if we're processing SSO callback
   if (isSSOCallback) {
     return <>{children}</>;
   }
 
-  if ((!isMounted || !isAuthenticated) && !isPublicRoute) {
-    console.log('[ClientMiddleware] Blocking render because not authenticated on protected route');
+  if (isAuthLoading) {
+    // We must use a direct import of LoadingOverlay if not already imported at top level
+    return <div className="h-screen w-screen flex items-center justify-center bg-background"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>;
+  }
+
+  if (!isAuthenticated && !isPublicRoute) {
     return null;
   }
 

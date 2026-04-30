@@ -1,6 +1,5 @@
 import { useAuthStore } from '@/state/store/auth';
 import { getRefreshToken } from '@/modules/auth/services/auth.service';
-import { isLocalhost } from './utils/localhost-checker/locahost-checker';
 
 /**
  * HTTP Client Module
@@ -84,7 +83,6 @@ export class HttpError extends Error {
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '');
 const projectKey = import.meta.env.VITE_SELISE_BLOCKS_KEY ?? '';
-const localHostChecker = isLocalhost();
 
 export const clients: Https = {
   async get<T>(url: string, headers: HeadersInit = {}): Promise<T> {
@@ -112,11 +110,8 @@ export const clients: Https = {
       method,
       headers: requestHeaders,
       referrerPolicy: 'no-referrer',
+      credentials: 'include',
     };
-
-    if (!localHostChecker) {
-      config.credentials = 'include';
-    }
 
     if (body) {
       config.body = body;

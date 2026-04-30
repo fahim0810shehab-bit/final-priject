@@ -19,12 +19,18 @@ export const useChangePassword = () => {
 export const useGetAccount = () => {
   return useQuery({
     queryKey: ['getAccount'],
-    queryFn: getAccount,
+    queryFn: async () => {
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('Auth request timeout')), 8000)
+      );
+      return Promise.race([getAccount(), timeoutPromise]) as Promise<any>;
+    },
     retry: (failureCount, error: any) => {
-      if (error?.response?.status === 403) {
+      const status = error?.response?.status || error?.status;
+      if (status === 401 || status === 403 || error?.message === 'Auth request timeout') {
         return false;
       }
-      return failureCount < 3;
+      return failureCount < 1;
     },
     throwOnError: false,
   });
