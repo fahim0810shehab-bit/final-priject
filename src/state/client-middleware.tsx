@@ -1,8 +1,9 @@
-import { ReactNode, useEffect, useLayoutEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from './store/auth';
 import { publicRoutes } from '@/constant/auth-public-routes';
 import { useGetAccount } from '@/modules/profile/hooks/use-account';
+import { LoadingOverlay } from '@/components/core';
 
 /**
  * useAuthState Hook
@@ -10,24 +11,10 @@ import { useGetAccount } from '@/modules/profile/hooks/use-account';
  * A custom hook that provides authentication state with mounting status tracking.
  * It synchronizes with the global auth store and ensures components can detect
  * when auth state is fully loaded.
- *
- * @returns {AuthState} An object containing authentication status information
- *   - isMounted: Whether the auth state has been initialized
- *   - isAuthenticated: Whether the user is authenticated
- *
- * @example
- * const { isMounted, isAuthenticated } = useAuthState();
- *
- * if (!isMounted) {
- *   return <LoadingSpinner />;
- * }
- *
- * return isAuthenticated ? <AuthenticatedApp /> : <UnauthenticatedApp />;
  */
-
 export const useAuthState = () => {
   const { data: user, isLoading, isSuccess, isError, isFetched } = useGetAccount();
-  const { setUser, isAuthenticated: isLocalAuthenticated } = useAuthStore();
+  const { setUser, logout } = useAuthStore();
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -39,12 +26,12 @@ export const useAuthState = () => {
       setUser(user);
     }
     if (isError) {
-      useAuthStore.getState().logout();
+      logout();
     }
-  }, [isSuccess, isError, user, setUser]);
+  }, [isSuccess, isError, user, setUser, logout]);
 
   const isAuthLoading = !isMounted || isLoading || !isFetched;
-  const isAuthenticated = isSuccess;
+  const isAuthenticated = isSuccess && !!user;
 
   return {
     isAuthLoading,
@@ -72,19 +59,20 @@ export const ClientMiddleware: React.FC<ClientMiddlewareProps> = ({ children }) 
     }
 
     if (!isAuthenticated && !isPublicRoute) {
-      navigate('/login', { replace: true });
+      if (currentPath !== '/login') {
+        navigate('/login', { replace: true });
+      }
     } else if (isAuthenticated && currentPath === '/login') {
       navigate('/vibebuilder', { replace: true });
     }
   }, [isAuthenticated, isAuthLoading, isPublicRoute, isSSOCallback, navigate, currentPath]);
 
-  if (isSSOCallback) {
-    return <>{children}</>;
+  if (isAuthLoading) {
+    return <LoadingOverlay />;
   }
 
-  if (isAuthLoading) {
-    // We must use a direct import of LoadingOverlay if not already imported at top level
-    return <div className="h-screen w-screen flex items-center justify-center bg-background"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>;
+  if (isSSOCallback) {
+    return <>{children}</>;
   }
 
   if (!isAuthenticated && !isPublicRoute) {

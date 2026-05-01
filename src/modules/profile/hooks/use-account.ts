@@ -21,7 +21,7 @@ export const useGetAccount = () => {
     queryKey: ['getAccount'],
     queryFn: async () => {
       const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('Auth request timeout')), 8000)
+        setTimeout(() => reject(new Error('Auth request timeout')), 5000)
       );
       return Promise.race([getAccount(), timeoutPromise]) as Promise<any>;
     },
