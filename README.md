@@ -2,66 +2,57 @@
 
 VibeBuilder is a powerful, production-ready website and profile builder powered by **SELISE Blocks Construct**. It features a robust authentication bootstrap system, stable routing for production deployments, and a dynamic editor for creating stunning web experiences.
 
+## 🔗 Live Demo
+
+[https://dbtiob-dzbge.seliseblocks.com](https://dbtiob-dzbge.seliseblocks.com)
+
+## 📸 Screenshots
+
+*(Screenshots of Dashboard, Editor, and Preview mode go here)*
+
 ## Features
 
+- **Drag-and-Drop Editor**: Intuitive interface for building pages with ease using `@dnd-kit`.
+- **Multi-Page System**: Manage multiple pages within a single project.
+- **Auto-Save**: Changes are automatically saved to ensure no work is lost.
+- **Preview & Publish**: Instantly preview your work and publish it to a live URL.
+- **Live Renderer**: High-performance rendering engine for published sites.
 - **Selise Managed Auth**: Secure login via Selise Blocks identity provider.
-- **Production-Ready Routing**: Stable client-side routing with automatic redirects and loading gates.
-- **Dynamic Editor**: Build projects with various components (Text, Image, Button, Section).
-- **Auto-Save & Publishing**: Integrated auto-save and easy publishing to live site routes.
 
 ## Tech Stack
 
 - **Frontend**: React, TypeScript, Vite
-- **State Management**: Zustand, React Query
-- **Styling**: Tailwind CSS
+- **State Management**: Zustand
+- **Drag & Drop**: @dnd-kit
 - **Auth & Backend**: SELISE Blocks Construct
-
-## Prerequisites
-Before you begin, ensure you have the following installed:
-- **Node.js**: (LTS version)
-- **NPM**: (Included with Node.js)
-- **Git**
+- **Data Fetching**: React Query
 
 ## Setup Instructions
 
-1. **Clone the repository**:
-   ```sh
-   git clone https://github.com/fahim0810shehab-bit/final-priject.git
-   cd final-priject
-   ```
+### 1. Installation
+```sh
+npm install
+```
 
-2. **Install dependencies**:
-   ```sh
-   npm install
-   ```
+### 2. Run Development Server
+```sh
+npm run dev
+```
 
-3. **Configure Environment Variables**:
-   Create a `.env` file in the root directory and add the following:
-   ```env
-   VITE_BLOCKS_API_URL=https://api.seliseblocks.com
-   VITE_API_BASE_URL=https://api.seliseblocks.com
-   VITE_SELISE_BLOCKS_KEY=your_blocks_key
-   VITE_PROJECT_SLUG=your_project_slug
-   ```
+### 3. Environment Variable Setup
+Create a `.env` file in the root directory:
+```env
+VITE_BLOCKS_API_URL=https://api.seliseblocks.com
+VITE_API_BASE_URL=https://api.seliseblocks.com
+VITE_SELISE_BLOCKS_KEY=your_blocks_key
+VITE_PROJECT_SLUG=your_project_slug
+```
 
-4. **Start the development server**:
-   ```sh
-   npm run dev
-   ```
-
-5. **Build for production**:
-   ```sh
-   npm run build
-   ```
-
-## Authentication Bootstrap
-
-The application uses a specialized `ClientMiddleware` to handle authentication states via Selise Blocks' `useGetAccount()` hook. This ensures that:
-- Users are redirected to `/login` if unauthenticated.
-- Authenticated users are directed to `/vibebuilder`.
-- A loading gate prevents UI flickering or blank screens during auth resolution.
-- A 5-second timeout safety is implemented to handle network hangs gracefully.
+### 4. Build for Production
+```sh
+npm run build
+```
 
 ---
 
-Built with ❤️ using SELISE Blocks Construct.
+Built with ❤️ for the Final Project submission.
